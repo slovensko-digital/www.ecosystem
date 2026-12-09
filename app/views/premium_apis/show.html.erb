@@ -24,7 +24,8 @@
 
         <h3 id="rate-limit">Obmedzenie počtu prístupov</h3>
         <p>Prístupy na API sú limitované na 60 prístupov za minútu na jednu IP adresu. V hlavičke HTTP odpovede sú uvedené limity pre aktuálneho klienta. Limity vieme po dohode navýšiť.</p>
-        <%= render 'open_apis/rate_limit' %>
+        <p>Po dohode môže mať klient aj mesačný limit platených prístupov. Do limitu sa počítajú iba platené prístupy, teda po prvom mesiaci zadarmo. Po dosiahnutí limitu API do konca mesiaca odpovedá stavom <code>429 Too Many Requests</code>. Hlavičky <code>X-MonthlyRateLimit-*</code> sú v odpovedi iba pri klientovi s mesačným limitom.</p>
+        <%= render 'open_apis/rate_limit', premium: true %>
 
         <h3 id="upcoming-changes">Zmeny v štruktúre dát</h3>
         <p>Štruktúra dát podlieha <%= link_to 'zmenám', release_notes_path %>.</p>
