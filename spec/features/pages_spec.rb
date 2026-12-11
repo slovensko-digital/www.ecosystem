@@ -74,6 +74,8 @@ RSpec.describe 'Pages' do
       expect(page).to have_content('Obchodný vestník')
       expect(page).to have_content('Register účtovných závierok')
       expect(page).to have_content('crzid')
+      expect(page).to have_content('X-RateLimit-Limit')
+      expect(page).not_to have_content('X-MonthlyRateLimit-Limit')
     end
   end
 
@@ -111,6 +113,10 @@ RSpec.describe 'Pages' do
 
       expect(page).to have_content('Overenie prístupu')
       expect(page).to have_content('Právnické osoby')
+      expect(page).to have_content('X-RateLimit-Limit')
+      expect(page).to have_content('X-MonthlyRateLimit-Limit')
+      expect(page).to have_content('X-MonthlyRateLimit-Remaining')
+      expect(page).to have_content('X-MonthlyRateLimit-Reset')
     end
   end
 

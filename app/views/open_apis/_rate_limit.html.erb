@@ -1,7 +1,10 @@
 <pre><code>HTTP/1.1 200 OK
 X-RateLimit-Limit: 60
 X-RateLimit-Remaining: 58
-X-RateLimit-Reset: 1470751164</code></pre>
+X-RateLimit-Reset: 1470751164<% if premium %>
+X-MonthlyRateLimit-Limit: 1000
+X-MonthlyRateLimit-Remaining: 421
+X-MonthlyRateLimit-Reset: 1798761600<% end %></code></pre>
 
 <table class="table table-bordered table-nonfluid">
   <thead>
@@ -23,5 +26,19 @@ X-RateLimit-Reset: 1470751164</code></pre>
     <td><code>X-RateLimit-Reset</code></td>
     <td>Časová pečiatka, kedy bude počítadlo obnovené na pôvodnú hodnotu.</td>
   </tr>
+  <% if premium %>
+  <tr>
+    <td><code>X-MonthlyRateLimit-Limit</code></td>
+    <td>Mesačný limit prístupov.</td>
+  </tr>
+  <tr>
+    <td><code>X-MonthlyRateLimit-Remaining</code></td>
+    <td>Počet prístupov, ktoré v aktuálnom mesiaci zostávajú.</td>
+  </tr>
+  <tr>
+    <td><code>X-MonthlyRateLimit-Reset</code></td>
+    <td>Časová pečiatka konca mesiaca, kedy bude mesačné počítadlo obnovené.</td>
+  </tr>
+  <% end %>
   </tbody>
 </table>

@@ -14,7 +14,7 @@
 
         <h3 id="rate-limit">Obmedzenie počtu prístupov</h3>
         <p>Neautentifikované prístupy na verejné API sú limitované na 60 prístupov za minútu na jednu IP adresu. V hlavičke HTTP odpovede sú uvedené limity pre aktuálneho klienta.</p>
-        <%= render 'rate_limit' %>
+        <%= render 'rate_limit', premium: false %>
 
         <h3 id="upcoming-changes">Zmeny v štruktúre dát</h3>
         <p>Štruktúra dát podlieha <%= link_to 'zmenám', release_notes_path %>.</p>
