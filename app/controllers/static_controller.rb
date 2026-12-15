@@ -15,6 +15,8 @@ class StaticController < ContentController
     @page.title = 'Cenník služieb &middot; Ekosystém.Slovensko.Digital'.html_safe
   end
 
+  alias pricing_v3 pricing
+
   def pricing_v1
     @page.title = 'Cenník služieb &middot; Ekosystém.Slovensko.Digital'.html_safe
   end

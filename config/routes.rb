@@ -77,6 +77,7 @@ Rails.application.routes.draw do
   get 'cennik', to: 'static#pricing', as: :pricing
   get 'cennik-v1', to: 'static#pricing_v1', as: :pricing_v1
   get 'cennik-v2', to: 'static#pricing_v2', as: :pricing_v2
+  get 'cennik-v3', to: 'static#pricing_v3', as: :pricing_v3
   get 'ochrana-osobnych-udajov', to: 'static#privacy_policy', as: :privacy_policy
   get 'poznamky-k-zmenam', to: 'static#release_notes', as: :release_notes
 

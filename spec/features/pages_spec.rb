@@ -139,6 +139,22 @@ RSpec.describe 'Pages' do
     end
   end
 
+  describe 'cennik' do
+    it 'works' do
+      visit 'cennik'
+
+      expect(page).to have_content('Platný od 01.01.2027')
+      expect(page).to have_link('platný od 01.07.2023 do 31.12.2026', href: '/cennik-v3')
+    end
+
+    it 'keeps the previous version' do
+      visit 'cennik-v3'
+
+      expect(page).to have_content('Táto verzia cenníka je stará')
+      expect(page).to have_content('Platný od 01.07.2023')
+    end
+  end
+
   describe 'page 404' do
     it 'works' do
       visit '404'
